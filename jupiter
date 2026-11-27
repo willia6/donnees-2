@@ -1,0 +1,48 @@
+commandes = [
+    {"client": " marie ", "article": "CAFE", "qte": 2, "membre": True, "msg": "Merci !"},
+    {"client": "Karim", "article": "croissant", "qte": 3, "membre": False, "msg": ""},
+    {"client": "léa", "article": "jus", "qte": 2, "membre": True, "msg": "REMBOURSEMENT svp"},
+    {"client": "Sofia", "article": "thé", "qte": 1, "membre": False, "msg": "Bonjour"},
+    {"client": "hugo", "article": "muffin", "qte": 4, "membre": False, "msg": "Un remboursement ?"},
+    {"client": " MARIE", "article": "jus", "qte": 1, "membre": True, "msg": "Top"}
+]
+
+inventaire = [
+    {"article": "cafe", "stock": 10, "prix": 5},
+    {"article": "croissant", "stock": 5, "prix": 3},
+    {"article": "jus", "stock": 8, "prix": 4},
+    {"article": "thé", "stock": 6, "prix": 3},
+    {"article": "muffin", "stock": 4, "prix": 6}
+]
+inventaire = {item["article"]: item for item in inventaire}
+
+for commande in commandes:
+    commande["client"] = commande["client"].strip().capitalize()
+    commande["article"] = commande["article"].strip().lower()
+    commande["msg"] = commande["msg"].strip().capitalize()
+
+    article = commande["article"]
+
+    if article not in inventaire:
+        print(f"Commande refusée : {commande['client']}, article '{article}' inconnu")
+    elif commande["qte"] > inventaire[article]["stock"]:
+        print(f"Commande refusée : {commande['client']}, quantité insuffisante pour '{article}'")
+    else:
+        inventaire[article]["stock"] -= commande["qte"]
+        montant = commande["qte"] * inventaire[article]["prix"]
+
+        if commande["membre"] or montant >= 10:
+            montant *= 0.90
+
+        montant *= 1.14975
+
+        print(
+            f"{commande['client']} a commandé {commande['qte']} {article} : "
+            f"montant final de {montant:.2f} $"
+        )
+
+        stock_restant = inventaire[article]["stock"]
+        if stock_restant == 0:
+            print(f"{article} : en rupture")
+        elif stock_restant < 5:
+            print(f"{article} : stock bas")
